@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.registryverify/florida-sunbiz-business-kyb",
   "title": "Registry Verify: US business registry lookup",
-  "description": "Look up a US business in state records: Florida, New York, California, Colorado. 0.10 USDC via x402.",
-  "version": "1.4.0",
+  "description": "KYB registry lookup: Florida, New York, California, Colorado. 0.10 USDC: x402 on Base, MPP on Tempo.",
+  "version": "1.5.0",
   "websiteUrl": "https://registryverify.com",
   "icons": [
     {
@@ -35,8 +35,14 @@
       "price": "0.10",
       "asset": "USDC",
       "network": "eip155:8453",
-      "protocol": "x402 v2 over HTTP",
-      "paid_by": "the buyer's own x402 wallet, at the pay URL the tool returns; the MCP server never receives payment or keys",
+      "protocol": "x402 v2 over HTTP on Base, or MPP on Tempo",
+      "mpp": {
+        "method": "tempo",
+        "intent": "charge",
+        "chain_id": 4217,
+        "asset": "USDC.e"
+      },
+      "paid_by": "the buyer's own x402 or MPP wallet, at the pay URL the tool returns; the MCP server never receives payment or keys",
       "charge_urls": {
         "florida": "https://myproceeds.xyz/api/pay/cmupojkok000bjz043ecdfmec/verify-us-business?state=FL&name={name}&channel=mcp",
         "new_york": "https://myproceeds.xyz/api/pay/cmupojkok000bjz043ecdfmec/verify-us-business?state=NY&name={name}&channel=mcp",
