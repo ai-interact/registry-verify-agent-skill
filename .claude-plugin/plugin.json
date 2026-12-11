@@ -1,7 +1,7 @@
 {
   "name": "registry-verify",
-  "version": "19.0.0",
-  "description": "Check a business against Florida's, New York's, California's or Colorado's official company records before paying, onboarding, or contracting with it. One charge URL for every state. 0.10 USDC per lookup over x402 on Base, with no account or API key.",
+  "version": "20.0.0",
+  "description": "Check a business against Florida's, New York's, California's or Colorado's official company records before paying, onboarding, or contracting with it. One charge URL for every state. 0.10 USDC per lookup over x402 on Base or MPP on Tempo, with no account or API key.",
   "author": {
     "name": "Registry Verify",
     "email": "hello@registryverify.com",
@@ -19,6 +19,8 @@
     "colorado",
     "business-verification",
     "x402",
+    "tempo",
+    "mpp",
     "mcp"
   ],
   "mcpServers": {

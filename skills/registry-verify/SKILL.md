@@ -2,13 +2,13 @@
 name: registry-verify
 description: Florida, New York, California and Colorado business entity lookup in official state records: the Florida Division of Corporations (the data behind Sunbiz), the New York Department of State, the California Secretary of State and the Colorado Department of State. Send a business name and get candidate matches with document number, status, filing type and date, registered agent, officers (in New York, the chief executive), home state, annual report status (in New York, the biennial statement; in California, the Statement of Information), status change history (Florida and New York), and the state source file for each record. Use it for KYB before paying, onboarding, or contracting with a Florida, New York, California or Colorado company. One charge URL for every state; state= picks the state. A result is a candidate name match, not proof of identity. 0.10 USDC per lookup over x402 on Base. Also use it when a user asks whether a company is registered, active or current on its annual report in one of these states.
 license: Proprietary. Florida, New York, California and Colorado records are public; answers are provided under the Registry Verify terms.
-compatibility: Needs internet access and an x402 version 2 client with a funded USDC wallet on the network named in the 402 response, which is Base mainnet.
+compatibility: Needs internet access and either an x402 version 2 client with a funded USDC wallet on the network named in the 402 response, which is Base mainnet, or an MPP client with a funded USDC.e wallet on Tempo mainnet.
 metadata:
   publisher: Registry Verify
   homepage: https://registryverify.com
   contact: hello@registryverify.com
   coverage: Florida, New York, California, Colorado
-  version: "19"
+  version: "20"
 ---
 
 # Registry Verify: check a business against Florida, New York, California and Colorado records
@@ -60,6 +60,8 @@ Payment works like any x402 version 2 resource:
 Read the network and amount from the 402 response. Do not assume them. The price is 0.10 USDC (amount `100000`, six decimals).
 
 The paywall runs on Base mainnet (`eip155:8453`), so a lookup is paid with real USDC. Read the network from the 402 response anyway, and tell the user they are spending real money before you pay.
+
+The same charge URL also accepts MPP, the Machine Payments Protocol. The 402 response carries the MPP offer in its `WWW-Authenticate` header: method `tempo`, intent `charge`, amount `100000`, which is 0.10 USDC.e, the USDC of the Tempo network, on Tempo mainnet (chain `4217`). An MPP client pays that offer and repeats the same request. The price and the answer are the same whichever way you pay, and the money is just as real.
 
 Proceeds documents compatible agent wallets at https://docs.myproceeds.xyz/agents/overview.md
 

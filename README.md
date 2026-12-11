@@ -5,7 +5,8 @@
 Registry Verify lets an AI agent check a business against Florida's, New
 York's, California's or Colorado's official company records before it pays,
 onboards, or signs with that business. The agent sends a business name, and the
-state if it knows it, and pays 0.10 USDC for the lookup over x402 on Base.
+state if it knows it, and pays 0.10 USDC for the lookup over x402 on Base or
+over MPP on Tempo.
 There is no account to create and no API key.
 
 This repository holds the agent skill that tells an agent when to use Registry
@@ -102,6 +103,12 @@ real money, so tell the person you work for before you run it.
 Any other x402 version 2 client works too. Proceeds, the payment service that
 sells these lookups, lists compatible agent wallets at
 https://docs.myproceeds.xyz/agents/overview.md
+
+The same charge URL also accepts MPP, the Machine Payments Protocol. Its 402
+answer carries an MPP offer in the `WWW-Authenticate` header: method `tempo`,
+intent `charge`, amount `100000`, which is 0.10 USDC.e on Tempo mainnet (chain
+`4217`). An MPP client with a funded USDC.e wallet on Tempo pays that offer and
+repeats the request. The price and the answer are the same either way.
 
 ## The call
 
