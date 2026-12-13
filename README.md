@@ -165,9 +165,9 @@ it gives the date of the newest data we hold, lists the legal names of up to
 three candidates while the hourly free preview lasts, and returns the charge
 URL for the full record with that state filled in. The full record costs 0.10
 USDC, paid at that URL by your own x402 wallet, such as the AgentCash MCP
-server. Claude, Claude Code and Cursor have no wallet of their own, so without
-one the agent stops at the charge URL. The MCP server never takes a payment and
-never sees a wallet or a key.
+server, or by your own MPP wallet on Tempo. Claude, Claude Code and Cursor have
+no wallet of their own, so without one the agent stops at the charge URL. The
+MCP server never takes a payment and never sees a wallet or a key.
 
 * Claude Code:
 
