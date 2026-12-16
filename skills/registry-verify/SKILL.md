@@ -1,7 +1,7 @@
 ---
 name: registry-verify
 description: Florida, New York, California and Colorado business entity lookup in official state records: the Florida Division of Corporations (the data behind Sunbiz), the New York Department of State, the California Secretary of State and the Colorado Department of State. Send a business name and get candidate matches with document number, status, filing type and date, registered agent, officers (in New York, the chief executive), home state, annual report status (in New York, the biennial statement; in California, the Statement of Information), status change history (Florida and New York), and the state source file for each record. Use it for KYB before paying, onboarding, or contracting with a Florida, New York, California or Colorado company. One charge URL for every state; state= picks the state. A result is a candidate name match, not proof of identity. 0.10 USDC per lookup over x402 on Base or MPP on Tempo. Also use it to check if a company is registered, active or current on its annual report in these states.
-license: Proprietary. Florida, New York, California and Colorado records are public; answers are provided under the Registry Verify terms.
+license: Proprietary. Florida, New York, California and Colorado records are public; answers are provided under the Registry Verify terms of use at https://registryverify.com/terms.
 compatibility: Needs internet access and either an x402 version 2 client with a funded USDC wallet on the network named in the 402 response, which is Base mainnet, or an MPP client with a funded USDC.e wallet on Tempo mainnet.
 metadata:
   publisher: Registry Verify
@@ -478,7 +478,7 @@ How often the right company comes first: on 18 November 2026 we sent 308 test na
 * `429`: too many requests. Wait for the `Retry-After` seconds.
 * `502` or `504`: our data service failed. Each retry is a new payment, so retry at most once.
 
-If you were charged for an error answer, email hello@registryverify.com with the time of the call and the payment id.
+If you were charged for an error answer, email hello@registryverify.com with the time of the call and the payment id. The support page says which failed calls we refund and what to send: https://registryverify.com/support
 
 ## Limits
 
