@@ -4,10 +4,19 @@
 
 Registry Verify lets an AI agent check a business against Florida's, New
 York's, California's or Colorado's official company records before it pays,
-onboards, or signs with that business. The agent sends a business name, and the
-state if it knows it, and pays 0.10 USDC for the lookup over x402 on Base or
-over MPP on Tempo.
-There is no account to create and no API key.
+onboards, or signs with that business. Send a business name and, if known, its state.
+
+[Sign in](https://registryverify.com/signin?next=/search) for **100 free lookups each
+calendar month**. No card is required. The allowance resets on the first day of
+the month at midnight UTC, the worldwide time standard. The website and your
+[account key](https://registryverify.com/account) share the same allowance.
+Each full lookup uses a free lookup first, then any previously purchased credits.
+If both run out, you can wait for the reset or [check pack availability](https://registryverify.com/buy).
+There is no automatic card charge. Check the [current allowance](https://registryverify.com/pricing) before running a batch.
+
+Alternatively, an agent can pay 0.10 USDC, a dollar-linked token, per lookup
+with a wallet over x402 on Base or MPP on Tempo. Wallet lookups do not use
+the free account allowance and require no account or key.
 
 This repository holds the agent skill that tells an agent when to use Registry
 Verify, how to pay for a lookup, and how to read the answer. It also has two
@@ -18,10 +27,9 @@ Website: https://registryverify.com
 
 ## What one lookup returns
 
-There is one charge URL for every state. You send a business name and, if you
-know it, the state: Florida, New York, California or Colorado. Each lookup costs
-0.10 USDC. A lookup without a state searches every state, one after another,
-and returns each state's own answer for the same 0.10 USDC.
+A lookup without a state checks all four supported states for one lookup.
+Include a state to limit the search. The wallet payment link is the same
+for every state.
 
 A Florida answer has up to five candidate filings from the Florida Division of
 Corporations data, the data behind Sunbiz. Each filing has:
@@ -158,16 +166,19 @@ same file the website serves at https://registryverify.com/skill.md.
 
 ## Use it as an MCP server
 
-https://registryverify.com/mcp is a free MCP server (Streamable HTTP, no sign
-in) with one tool, `verify_us_business`. It takes the business name and, if you
-know it, the state. For each state it checks (every state when you name none),
-it gives the date of the newest data we hold, lists the legal names of up to
-three candidates while the hourly free preview lasts, and returns the charge
-URL for the full record with that state filled in. The full record costs 0.10
-USDC, paid at that URL by your own x402 wallet, such as the AgentCash MCP
-server, or by your own MPP wallet on Tempo. Claude, Claude Code and Cursor have
-no wallet of their own, so without one the agent stops at the charge URL. The
-MCP server never takes a payment and never sees a wallet or a key.
+Connect your agent to https://registryverify.com/mcp. The tool
+`verify_us_business` takes a business name and an optional state.
+
+* **Without an account key**, the tool returns the data dates for each state
+  checked, up to three candidate names per state while the hourly preview
+  lasts, and a payment link. Your wallet can pay for a full lookup there.
+* **With an account key**, the tool returns the full lookup using your shared
+  balance. Send the key in the `X-API-Key` header using your client's secret
+  settings. Keep the key out of chat and shared files. At zero balance the
+  tool reports that no lookups remain and points to the purchase page.
+  It does not switch to wallet payments.
+
+The examples below connect without an account key.
 
 * Claude Code:
 
