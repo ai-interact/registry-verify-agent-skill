@@ -1,26 +1,37 @@
 #!/bin/sh
 # Make one paid Registry Verify lookup with AgentCash.
 #
-# This pays 0.10 USDC on Base from your AgentCash wallet. Set one up first with
-# `npx agentcash@latest onboard` and fund it with `npx agentcash@latest fund`.
+# This spends USDC on Base from your AgentCash wallet. Check the live quote
+# and your wallet spending limit before running. Set up your wallet with
+# `npx agentcash@0.17.1 onboard` and fund it with `npx agentcash@0.17.1 fund`.
 #
-# Usage: sh examples/agentcash.sh "<business name>" [state]
-#   sh examples/agentcash.sh "Publix Super Markets" FL   searches Florida only
-#   sh examples/agentcash.sh "Brooklyn Brewery"           searches every state
-# The state is FL, NY, CA or CO. Without it, every state is searched for the
-# same 0.10 USDC, and the answer has each state's own result.
+# Set MAX_USD to the approved spending limit per request in US dollars.
+# Omit the state to search all four supported states for the same quote.
 set -eu
 
 if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
-  echo 'Usage: sh examples/agentcash.sh "<business name>" [FL|NY|CA|CO]' >&2
+  echo 'Usage: MAX_USD=<limit> sh examples/agentcash.sh "<business name>" [FL|NY|CA|CO]' >&2
   exit 2
 fi
 
 CHARGE_URL="https://myproceeds.xyz/api/pay/cmupojkok000bjz043ecdfmec/verify-us-business"
-NAME=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$1")
-
+NAME=$(python3 - "$1" "${MAX_USD:-}" <<'PYTHON'
+import re, sys, urllib.parse
+from decimal import Decimal
+name, limit = sys.argv[1:]
+if not name.strip():
+    raise SystemExit("Supply a business name")
+if not re.fullmatch(r"(?:0|[1-9][0-9]{0,5})(?:\.[0-9]{1,6})?", limit) or Decimal(limit) <= 0:
+    raise SystemExit("Set MAX_USD to a positive decimal spending limit")
+print(urllib.parse.quote(name, safe=""))
+PYTHON
+)
+QUERY="name=$NAME"
 if [ "$#" -eq 2 ]; then
-  npx agentcash@latest fetch "$CHARGE_URL?state=$2&name=$NAME"
-else
-  npx agentcash@latest fetch "$CHARGE_URL?name=$NAME"
+  STATE=$(printf "%s" "$2" | tr "[:lower:]" "[:upper:]")
+  case "$STATE" in
+    FL|NY|CA|CO) QUERY="state=$STATE&$QUERY" ;;
+    *) echo 'Expected FL, NY, CA or CO' >&2; exit 2 ;;
+  esac
 fi
+npx agentcash@0.17.1 fetch "$CHARGE_URL?$QUERY" --max-amount "$MAX_USD"

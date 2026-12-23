@@ -11,7 +11,7 @@
     {
       "name": "registry-verify",
       "source": "./",
-      "description": "Check a business against Florida's, New York's, California's or Colorado's official company records before paying, onboarding, or contracting with it. One charge URL for every state. 0.10 USDC per lookup over x402 on Base or MPP on Tempo, with no account or API key."
+      "description": "Check a business against Florida's, New York's, California's or Colorado's official company records before paying, onboarding, or contracting with it. One charge URL for every supported state. Pay the quote per lookup in USDC (Base x402) or USDC.e (Tempo MPP), with no account or API key."
     }
   ]
 }

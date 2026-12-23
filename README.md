@@ -14,7 +14,7 @@ Each full lookup uses a free lookup first, then any previously purchased credits
 If both run out, you can wait for the reset or [check pack availability](https://registryverify.com/buy).
 There is no automatic card charge. Check the [current allowance](https://registryverify.com/pricing) before running a batch.
 
-Alternatively, an agent can pay 0.10 USDC, a dollar-linked token, per lookup
+Alternatively, an agent can pay the quoted amount in USDC per lookup
 with a wallet over x402 on Base or MPP on Tempo. Wallet lookups do not use
 the free account allowance and require no account or key.
 
@@ -29,7 +29,7 @@ Website: https://registryverify.com
 
 A lookup without a state checks all four supported states for one lookup.
 Include a state to limit the search. The wallet payment link is the same
-for every state.
+for every supported state.
 
 A Florida answer has up to five candidate filings from the Florida Division of
 Corporations data, the data behind Sunbiz. Each filing has:
@@ -91,22 +91,24 @@ sh examples/see_the_price.sh
 ```
 
 It prints the network (`eip155:8453`, which is Base mainnet), the asset (USDC),
-the amount (`100000`, which is 0.10 USDC at six decimals), and the address that
+the current amount in base units and USDC, and the address that
 receives the payment.
 
 ### Make a paid lookup
 
 [AgentCash](https://agentcash.dev) is a wallet tool for agents that pays x402
-requests from a USDC balance on Base. With a funded AgentCash wallet, this one
-command pays 0.10 USDC and prints the answer:
+requests from a USDC balance on Base. With a funded AgentCash wallet, check the
+live quote first. Get permission for the maximum amount you may spend on one
+request in US dollars. Set MAX_USD to that amount. The example prompts for your limit
+and passes it to AgentCash with `--max-amount`.
 
 ```
-npx agentcash@latest fetch "https://myproceeds.xyz/api/pay/cmupojkok000bjz043ecdfmec/verify-us-business?state=FL&name=Publix%20Super%20Markets"
+printf 'Approved maximum per lookup in USD? '
+read -r MAX_USD && MAX_USD="$MAX_USD" sh examples/agentcash.sh "Publix Super Markets" FL
 ```
 
-The same command is in [examples/agentcash.sh](examples/agentcash.sh), which
-takes the business name and, optionally, the state as arguments. This spends
-real money, so tell the person you work for before you run it.
+[The example](examples/agentcash.sh) spends real money. Omit the state to
+search all four supported states for the same quoted price.
 
 Any other x402 version 2 client works too. Proceeds, the payment service that
 sells these lookups, lists compatible agent wallets at
@@ -114,13 +116,14 @@ https://docs.myproceeds.xyz/agents/overview.md
 
 The same charge URL also accepts MPP, the Machine Payments Protocol. Its 402
 answer carries an MPP offer in the `WWW-Authenticate` header: method `tempo`,
-intent `charge`, amount `100000`, which is 0.10 USDC.e on Tempo mainnet (chain
+intent `charge`, and the current amount in units of one millionth of a USDC.e
+on Tempo mainnet (chain
 `4217`). An MPP client with a funded USDC.e wallet on Tempo pays that offer and
 repeats the request. The price and the answer are the same either way.
 
 ## The call
 
-One charge URL serves every state:
+One charge URL serves every supported state:
 
 ```
 GET https://myproceeds.xyz/api/pay/cmupojkok000bjz043ecdfmec/verify-us-business?name=<business name>&state=<FL, NY, CA or CO>
@@ -128,7 +131,7 @@ GET https://myproceeds.xyz/api/pay/cmupojkok000bjz043ecdfmec/verify-us-business?
 
 * `name` is required: the business name, URL encoded, 2 to 200 characters.
 * `state` is optional: `FL`, `NY`, `CA` or `CO`, or the state's name. Without
-  it, or with a state we do not cover, every state is searched one after
+  it, or with a state we do not cover, every supported state is searched one after
   another, and the answer lists each state's own result in `states`.
 * `limit` is optional: how many candidates to return for each state, 1 to 5.
   The default is 5.
@@ -222,7 +225,7 @@ The examples below connect without an account key.
   https://registryverify.com/guides/verify-a-company-with-an-ai-agent
 * Every field in an answer and where it comes from:
   https://registryverify.com/company-data
-* The paid API for every state:
+* The paid API for every supported state:
   https://registryverify.com/business-lookup-api
 * Pricing and a settled test payment on Basescan:
   https://registryverify.com/pricing
